@@ -56,6 +56,10 @@
             <?php } ?>
         </tbody>
     </table>
+    <!-- เพิ่มกล่องข้อความด้านล่างตาราง -->
+    <div style="margin-top: 20px; padding: 15px; background-color: #f8f9fa; border: 1px solid #ddd; border-radius: 8px; text-align: center;">
+        <p style="margin: 0; font-size: 16px; color: #333;"> ยินดีต้อนรับสู่ระบบจัดการห้องพัก</p>
+    </div>
 
 </div>
 
