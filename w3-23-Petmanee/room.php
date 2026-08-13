@@ -3,76 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ข้อมูลห้องพัก - สไตล์พาสเทล</title>
-    <style>
-        body {
-            font-family: 'Kanit', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f7f6;
-            color: #4A4A4A;
-            padding: 50px 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .table-container {
-            background-color: #ffffff;
-            border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(149, 157, 165, 0.15);
-            overflow: hidden;
-            padding: 10px;
-        }
-
-        table {
-            border-collapse: collapse;
-            width: 100%;
-            min-width: 750px;
-            font-size: 15px;
-        }
-
-        /* หัวตารางโทนสีเขียวพาสเทลมินิมอล แยกจากหน้าแรกที่เป็นสีฟ้า */
-        thead tr {
-            background-color: #E8F5E9; /* สีเขียวพาสเทลอ่อน */
-            color: #4E6E52; /* สีตัวอักษรเขียวเข้มอมเทา */
-            font-weight: 600;
-        }
-
-        th, td {
-            padding: 16px 20px;
-            text-align: center;
-            border-bottom: 1px solid #F0F4F8;
-        }
-
-        .room-id {
-            font-weight: 600;
-            color: #333333;
-        }
-
-        /* ไฮไลท์แถวเมื่อเมาส์ชี้ผ่านด้วยสีเหลืองพาสเทลจางๆ */
-        tbody tr:hover {
-            background-color: #FFFDE7; 
-            transition: background-color 0.3s ease;
-        }
-
-        /* ตกแต่งตัวเลขราคาให้เด่นขึ้น */
-        .price-tag {
-            color: #2E7D32;
-            font-weight: bold;
-        }
-    </style>
+    <title>ข้อมูลห้องพัก - สไตล์ชินจังพาสเทล</title>
+    <!-- 🟢 เชื่อมต่อไฟล์ style.css -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
-<?php
-    // ดึงไฟล์เชื่อมต่อฐานข้อมูลตัวเดิมเข้ามาใช้งาน
-    include "action/connect.php";
 
-    // เปลี่ยนคำสั่ง SQL ดึงข้อมูลจากตาราง rooms
+<?php
+    include "action/connect.php";
     $sql = "SELECT * FROM rooms";
     $result = mysqli_query($con, $sql);
 ?>
 
 <div class="table-container">
+
+    <!-- 🟢 แถบเมนูด้านบนสไตล์ชินจังพาสเทล -->
+    <div class="nav-menu" style="justify-content: flex-start;">
+        <a href="index.php" class="btn btn-main">← หน้าหลัก</a>
+        <a href="manage_order.php" class="btn btn-manage">จัดการรายการ</a>
+    </div>
+
+    <!-- 🟢 ตารางแสดงข้อมูลห้องพัก -->
     <table>
         <thead>
             <tr>
@@ -85,17 +36,17 @@
         <tbody>
             <?php foreach($result as $room){ ?>
             <tr>
-                <td class="room-id"><?php echo $room["room_id"]; ?></td>
+                <td><strong><?php echo $room["room_id"]; ?></strong></td>
                 <td><?php echo $room["smoke"]; ?></td>
                 <td><?php echo $room["bathtub"]; ?></td>
-                <td class="price-tag"><?php echo number_format($room["price"]); ?> บาท</td>
+                <td style="color: #2E7D32; font-weight: 600;">
+                    <?php echo number_format($room["price"]); ?> บาท
+                </td>
             </tr>
-            <?php 
-            } 
-            
-            ?>
+            <?php } ?>
         </tbody>
     </table>
+
 </div>
 
 </body>
